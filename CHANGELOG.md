@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+## v0.1.7
+
+- Create public GitHub releases immediately when `publish-to-hex` is enabled;
+  keep draft releases as the default otherwise.
+
 ## v0.1.6
 
 Changes:
