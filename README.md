@@ -336,7 +336,7 @@ The `./.actions/deploy-package` action should only be run after a job running th
 
 #### Publishing to Hex
 
-Set `publish-to-hex: true` to publish the GitHub release at the end of deployment,
+Set `publish-to-hex: true` to create a public GitHub release during deployment,
 then publish the Hex package and documentation. By default this input is `false`
 and the GitHub release remains a draft.
 
@@ -365,8 +365,9 @@ and the GitHub release remains a draft.
 All three version inputs are required when publishing. Use OTP 27 or later and
 versions compatible with the package. The action installs the latest Hex
 (workload identity requires Hex 2.6 or later), restores the build's `checksum.exs`
-into the checked-out project, and fetches dependencies. It then publishes the
-GitHub release, fetches the Nerves artifacts, and runs `mix hex.publish --yes`.
+into the checked-out project, and fetches dependencies. The GitHub release is
+already public before this setup begins. It then fetches the Nerves artifacts
+and runs `mix hex.publish --yes`.
 This rebuilds the Hex package from the checked-out tag with the generated
 checksums and builds and publishes documentation, rather than uploading the
 saved `hex/package.tar`. It also works when `hex-validate` was disabled.
@@ -400,8 +401,9 @@ To create a release for your Nerves package:
     `v` (`v1.0.0`).
   - Push the commit and tag to the git remote (GitHub).
   - The `deploy-package` job will run when the tag is pushed. It will create a
-    `v<VERSION>` draft release with the `CHANGELOG.md` notes and compiled Nerves
-    package artifacts and `checksum.exs`.
+    `v<VERSION>` release with the `CHANGELOG.md` notes and compiled Nerves
+    package artifacts and `checksum.exs`. This is a draft unless
+    `publish-to-hex: true`.
   - By default, review the draft release in GitHub, change the name, and publish
     the release. Hex publishing remains manual.
   - With `publish-to-hex: true`, the action publishes the GitHub release and
