@@ -64,7 +64,11 @@ runs:
         RELEASE_TAG: ${{ github.ref_name }}
         RELEASE_DRAFT: ${{ inputs.publish-to-hex != 'true' }}
       run: |
-        gh release create "$RELEASE_TAG" deploy/system/artifacts/* deploy/system/checksum.exs --title "$RELEASE_TAG" -F deploy/system/RELEASE_NOTES --draft="$RELEASE_DRAFT"
+        assets=(deploy/system/artifacts/* deploy/system/checksum.exs)
+        if [[ -f deploy/system/build-info.json ]]; then
+          assets+=(deploy/system/build-info.json)
+        fi
+        gh release create "$RELEASE_TAG" "${assets[@]}" --title "$RELEASE_TAG" -F deploy/system/RELEASE_NOTES --draft="$RELEASE_DRAFT"
     - uses: ./.actions/.internal/setup-beam-nerves
       if: inputs.publish-to-hex == 'true'
       with:

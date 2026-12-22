@@ -4,7 +4,7 @@ defmodule Mix.Tasks.Nerves.Action.Stage do
 
   @requirements ["deps.loadpaths"]
   # This task is loaded with elixir -r before the project's dependencies.
-  @compile {:no_warn_undefined, [Nerves, Nerves.MixUtils]}
+  @compile {:no_warn_undefined, [Nerves, Nerves.Container, Nerves.MixUtils]}
 
   @impl Mix.Task
   def run([]) do
@@ -27,6 +27,14 @@ defmodule Mix.Tasks.Nerves.Action.Stage do
 
     for filename <- ["checksum.exs", "CHANGELOG.md"] do
       File.cp!(Path.join(package.path, filename), Path.join(destination, filename))
+    end
+
+    # nerves_system_br writes build-info.json with the Buildroot output.
+    # Systems on older nerves_system_br versions don't have it.
+    build_info = Path.join([Nerves.Container.work_dir(package), "build", "build-info.json"])
+
+    if File.exists?(build_info) do
+      File.cp!(build_info, Path.join(destination, "build-info.json"))
     end
 
     if output_path do
