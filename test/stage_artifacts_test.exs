@@ -45,6 +45,22 @@ defmodule StageArtifactsTest do
     assert File.read!(Path.join(artifacts, "system.tar.gz.sig")) == "signature"
     assert File.read!(Path.join(context.destination, "checksum.exs")) == "%{}\n"
     assert File.read!(Path.join(context.destination, "CHANGELOG.md")) =~ "Release notes."
+    refute File.exists?(Path.join(context.destination, "sbom.cdx.json"))
+  end
+
+  test "stages the package's SBOM", context do
+    archive = Path.join(context.downloads, "system.tar.gz")
+    File.write!(archive, "archive")
+    File.write!(Path.join(context.source, "sbom.cdx.json"), "{}\n")
+
+    package = %{
+      app: :system,
+      path: context.source,
+      downloads: [%{archive_path: archive, filename: "system.tar.gz"}]
+    }
+
+    assert :ok = Stage.stage(package, context.destination)
+    assert File.read!(Path.join(context.destination, "sbom.cdx.json")) == "{}\n"
   end
 
   test "fails when an expected archive is missing", context do

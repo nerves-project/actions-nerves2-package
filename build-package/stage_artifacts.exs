@@ -29,6 +29,13 @@ defmodule Mix.Tasks.Nerves.Action.Stage do
       File.cp!(Path.join(package.path, filename), Path.join(destination, filename))
     end
 
+    # Only systems built with a nerves_system_br that makes an SBOM have one
+    sbom = Path.join(package.path, "sbom.cdx.json")
+
+    if File.exists?(sbom) do
+      File.cp!(sbom, Path.join(destination, "sbom.cdx.json"))
+    end
+
     if output_path do
       File.write!(output_path, "package-name=#{package.app}\n", [:append])
     end

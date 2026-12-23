@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Copy a system's `sbom.cdx.json` with `mix nerves.artifact.sbom`, attach it to
+  the GitHub release, and restore it before publishing to Hex.
+
 ## v0.1.7
 
 - Create public GitHub releases immediately when `publish-to-hex` is enabled;
