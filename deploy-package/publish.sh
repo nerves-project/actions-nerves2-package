@@ -9,8 +9,8 @@ fi
 unset MIX_OS_DEPS_COMPILE_PARTITION_COUNT
 
 cp deploy/system/checksum.exs checksum.exs
-if [[ -f deploy/system/build-info.json ]]; then
-  cp deploy/system/build-info.json build-info.json
+if [[ -f deploy/system/sbom.cdx.json ]]; then
+  cp deploy/system/sbom.cdx.json sbom.cdx.json
 fi
 mix local.hex --force
 mix deps.get

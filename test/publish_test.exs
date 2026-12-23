@@ -57,6 +57,16 @@ defmodule PublishTest do
            ]
 
     assert File.read!(Path.join(ctx.root, "checksum.exs")) == "generated checksum\n"
+    refute File.exists?(Path.join(ctx.root, "sbom.cdx.json"))
+  end
+
+  test "copies the build's SBOM before publishing", ctx do
+    File.write!(Path.join(ctx.root, "deploy/system/sbom.cdx.json"), "generated sbom\n")
+    File.write!(Path.join(ctx.root, "sbom.cdx.json"), "old sbom\n")
+    {_output, status} = run(ctx)
+
+    assert status == 0
+    assert File.read!(Path.join(ctx.root, "sbom.cdx.json")) == "generated sbom\n"
   end
 
   test "rejects non-tag runs without modifying the project or publishing", ctx do

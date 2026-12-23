@@ -67,6 +67,14 @@ runs:
       run: |
         bash "${GITHUB_ACTION_PATH}/run_logged.sh" artifact-checksum \
           mix nerves.artifact.checksum
+    - name: Copy the system SBOM
+      shell: bash
+      run: |
+        # Nerves 2.0.0-pre.14 and earlier don't have this task
+        if mix help nerves.artifact.sbom >/dev/null; then
+          bash "${GITHUB_ACTION_PATH}/run_logged.sh" artifact-sbom \
+            mix nerves.artifact.sbom
+        fi
     - name: Stage artifacts
       id: stage-artifacts
       shell: bash

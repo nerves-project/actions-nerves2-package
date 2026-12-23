@@ -65,8 +65,8 @@ runs:
         RELEASE_DRAFT: ${{ inputs.publish-to-hex != 'true' }}
       run: |
         assets=(deploy/system/artifacts/* deploy/system/checksum.exs)
-        if [[ -f deploy/system/build-info.json ]]; then
-          assets+=(deploy/system/build-info.json)
+        if [[ -f deploy/system/sbom.cdx.json ]]; then
+          assets+=(deploy/system/sbom.cdx.json)
         fi
         gh release create "$RELEASE_TAG" "${assets[@]}" --title "$RELEASE_TAG" -F deploy/system/RELEASE_NOTES --draft="$RELEASE_DRAFT"
     - uses: ./.actions/.internal/setup-beam-nerves

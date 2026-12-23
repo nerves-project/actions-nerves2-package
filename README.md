@@ -19,7 +19,7 @@ for Nerves 2. If your package supports both Nerves 1 and Nerves 2, check
 
 `get-br-dependencies` is optional and only applies to Buildroot-based packages.
 `build-package` builds the current Nerves package, generates its checksum manifest,
-and then builds the Hex package. No Nerves 1 compatibility mode is provided.
+copies the system's SBOM when it has one, and then builds the Hex package. No Nerves 1 compatibility mode is provided.
 
 ## Upgrading from gridpoint-com/actions-nerves-system
 
@@ -262,6 +262,7 @@ The uploaded Actions artifact, `<package name>-<git commit hash>.zip` contains:
 ```text
 artifacts/       Selected package's archives and any configured sidecars
 checksum.exs    Generated archive checksums
+sbom.cdx.json   CycloneDX SBOM from nerves_system_br, if the system has one
 CHANGELOG.md    Release notes source
 hex/package.tar Hex package, unless hex-validate is false
 ```
@@ -365,7 +366,7 @@ and the GitHub release remains a draft.
 All three version inputs are required when publishing. Use OTP 27 or later and
 versions compatible with the package. The action installs the latest Hex
 (workload identity requires Hex 2.6 or later), restores the build's `checksum.exs`
-into the checked-out project, and fetches dependencies. The GitHub release is
+and `sbom.cdx.json` into the checked-out project, and fetches dependencies. The GitHub release is
 already public before this setup begins. It then fetches the Nerves artifacts
 and runs `mix hex.publish --yes`.
 This rebuilds the Hex package from the checked-out tag with the generated
@@ -402,7 +403,7 @@ To create a release for your Nerves package:
   - Push the commit and tag to the git remote (GitHub).
   - The `deploy-package` job will run when the tag is pushed. It will create a
     `v<VERSION>` release with the `CHANGELOG.md` notes and compiled Nerves
-    package artifacts and `checksum.exs`. This is a draft unless
+    package artifacts, `checksum.exs` and `sbom.cdx.json`. This is a draft unless
     `publish-to-hex: true`.
   - By default, review the draft release in GitHub, change the name, and publish
     the release. Hex publishing remains manual.
